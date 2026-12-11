@@ -1,52 +1,142 @@
-<html lang="en">
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161616">
+  <title>Muffin</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #161616;
+      color: #f0f0f0;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
 
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <link rel="stylesheet" href="css/main.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-        <title>
-            Muffin
-        </title>
+    * { box-sizing: border-box; }
 
-        <!-- Metrics -->
-        <script
-        src="https://wa.dev47.net/api/script.js"
-        data-site-id="1"
-        defer
-        ></script>
-        <!-- End Metrics Code -->
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: linear-gradient(145deg, #252525, #141414 75%);
+    }
 
-    </head>
+    .card {
+      width: min(100%, 27rem);
+      text-align: center;
+      padding: clamp(1rem, 5vw, 1.75rem);
+      border: 1px solid #3b3b3b;
+      border-radius: 1.15rem;
+      background: #202020;
+    }
 
-    <body class="body">
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .65rem;
+    }
 
-        <div class="heading">
-            Muffin
-            <p></p>
-            <img src="img/muffin.jpeg" height="200px">
-        </div>
+    .photo {
+      display: block;
+      flex: none;
+      width: clamp(5.5rem, 29vw, 8.5rem);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: .75rem;
+    }
 
-        <p></p>
+    h1 {
+      margin: 0;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
 
-        <div class="large">
-            <p></p>
-            <span data-contact="RmFtaWxpZSBUcmVtbWVsLUxlaG5lcg=="></span>
-            <p></p>
-            <span data-contact="U2NobG/Dn3N0cmHDn2UgMjRi"></span><br>
-            <span data-contact="MzUwMCBLcmVtcy9HbmVpeGVuZG9yZg=="></span>
-            <p></p>
-            <i class="fa-solid fa-phone-volume"></i>&nbsp;&nbsp;&nbsp;<span data-contact="KzQzIDY2NCAzNzMyODg4"></span><br>
-            <i class="fa-solid fa-phone-volume"></i>&nbsp;&nbsp;&nbsp;<span data-contact="KzQzIDY3NyA2NDAxMDI1MA=="></span>
-        </div>
+    address {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #424242;
+      font-style: normal;
+      overflow-wrap: anywhere;
+    }
 
-        <script>
-            const decoder = new TextDecoder();
-            for (const field of document.querySelectorAll("[data-contact]")) {
-                const bytes = Uint8Array.from(atob(field.dataset.contact), character => character.charCodeAt(0));
-                field.textContent = decoder.decode(bytes);
-            }
-        </script>
-    </body>
+    .family {
+      display: block;
+      margin-bottom: .35rem;
+      font-weight: 650;
+    }
 
+    .street, .locality {
+      display: block;
+      color: #ccc;
+    }
+
+    .phones {
+      display: grid;
+      gap: .5rem;
+      margin-top: 1.25rem;
+    }
+
+    .phone {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .25rem .75rem;
+      min-height: 3rem;
+      padding: .6rem .8rem;
+      border: 1px solid #484848;
+      border-radius: .55rem;
+      color: inherit;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phone:hover, .phone:active { background: #333; }
+    .phone:focus-visible { outline: 2px solid #eee; outline-offset: 3px; }
+    .phone-action { color: #ccc; font-size: .875rem; }
+  </style>
+  <script src="https://wa.dev47.net/api/script.js" data-site-id="1" defer></script>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <header>
+      <img class="photo" src="img/muffin.jpeg" width="136" height="136" alt="Muffin">
+      <h1 id="name">Muffin</h1>
+    </header>
+
+    <address>
+      <strong class="family" data-contact="RmFtaWxpZSBUcmVtbWVsLUxlaG5lcg=="></strong>
+      <span class="street" data-contact="U2NobG/Dn3N0cmHDn2UgMjRi"></span>
+      <span class="locality" data-contact="MzUwMCBLcmVtcy9HbmVpeGVuZG9yZg=="></span>
+    </address>
+
+    <div class="phones">
+      <a class="phone"><span class="phone-action">Anrufen</span><span data-contact="KzQzIDY2NCAzNzMyODg4"></span></a>
+      <a class="phone"><span class="phone-action">Anrufen</span><span data-contact="KzQzIDY3NyA2NDAxMDI1MA=="></span></a>
+    </div>
+
+    <noscript>Bitte JavaScript aktivieren, um die Kontaktdaten anzuzeigen.</noscript>
+  </main>
+
+  <script>
+    const decoder = new TextDecoder();
+    for (const field of document.querySelectorAll("[data-contact]")) {
+      const bytes = Uint8Array.from(atob(field.dataset.contact), character => character.charCodeAt(0));
+      field.textContent = decoder.decode(bytes);
+    }
+
+    for (const phone of document.querySelectorAll(".phone")) {
+      const number = phone.querySelector("[data-contact]").textContent;
+      phone.href = "tel:" + number.replace(/[^+\d]/g, "");
+    }
+  </script>
+</body>
 </html>
